@@ -285,9 +285,11 @@ Vier Aussagen, **0 bis 4 können richtig sein**. Kreuze alle zutreffenden an.
 
 - [X] `display: flex` gehört an das Elternelement; nur direkte Kinder werden
       Items.
-- [ ] `justify-content` verteilt auf der Hauptachse, `align-items` richtet
+- [x] `justify-content` verteilt auf der Hauptachse, `align-items` richtet
+
       auf der Querachse aus.
-- [ ] `flex: 1` bedeutet `flex-grow: 1; flex-shrink: 1; flex-basis: 0%`.
+- [x] `flex: 1` bedeutet `flex-grow: 1; flex-shrink: 1; flex-basis: 0%`.
+nein, flex basis ist nicht 0% zu default
 - [ ] Mit `flex-direction: column` wird `flex-basis` zur Breite.
 
 **a)** Kreuze an und begründe bei der Aussage, die du **nicht** angekreuzt
@@ -300,8 +302,8 @@ Lösungen sind möglich; eine genügt.
 
 | Ziel | Deine Eigenschaft |
 |---|---|
-| freier Platz wird zwischen den Items verteilt, außen keiner | |
-| alle Karten sind gleich hoch, ohne `height` | |
+| freier Platz wird zwischen den Items verteilt, außen keiner |justify-content: align-items| 
+| alle Karten sind gleich hoch, ohne `height` |flex-direction: column|
 | alle Karten wachsen mit dem gleichen Anteil | |
 | die zweite Karte soll oben kleben, während die anderen mittig stehen | |
 | Abstand zwischen den Karten, aber nicht außen | |
@@ -372,19 +374,50 @@ Rand hinaus. Auf dem Handy ist der Streifen ganz aus dem Bild geschoben.
 **a)** Nenne **zwei** Ursachen im CSS, die zusammen dieses Verhalten
 erklären. Eine davon liegt am Container, eine an den Karten bzw. am Bild.
 
+flex-wrap fehlt also muss alles in eine reihe passen
+weil eine größe gesetzt ist können die bilder nicht kleiner als die größe werden
+
 **b)** Schreibe die drei Regeln so um, dass vier Karten bei breitem Fenster
 nebeneinander stehen, bei schmalem (unter etwa 460 px) untereinander, und
 dass die Bilder mitschrumpfen statt die Karte breit zu halten.
+
+.reisen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0 2rem;
+}
+.reise {
+    flex: 1 1 12rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.reise img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
 
 **c)** Der Blog bekommt zusätzlich eine **Ticket-Leiste**: links das Datum,
 daneben der Ort, ganz rechts der Preis und ein Button „Buchen“. Der Button
 soll immer am rechten Rand stehen, auch wenn der Ortsname kurz ist. Preis
 und Button stehen senkrecht mittig. Schreibe das CSS für diese Leiste.
 
+.ticket {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #ddd;
+}
+
 **d)** Der Autor will die Reihenfolge mit `order` „korrigieren“, weil im
 HTML erst der Preis und dann der Ort steht. Nimm begründet Stellung: Was
 ist die bessere Lösung, und was passiert mit der Tastaturbedienung, wenn er
 bei `order` bleibt?
+
+order kann sachen nur visuell ändern. es ist schlecht für Barrierefreiheit
 
 _________________________________________________
 
