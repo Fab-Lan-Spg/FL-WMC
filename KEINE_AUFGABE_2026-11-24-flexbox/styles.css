@@ -1,0 +1,18 @@
+.squariji{
+    background-color: red;
+    width: 300px;
+    margin: 10px;
+    flex: 1 1 15rem;
+}
+
+.border{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: nowrap;
+    flex-basis: 10px;
+}
+
+@media (max-width: 1000px) {
+    .border {flex-direction: column; }
+}
