@@ -87,8 +87,8 @@ body {
     align-items: center;
 }
 
-.karte h2 { margin: 0; font-size: 1.1rem; }
-.karte p { margin: 0; color: #55504a; }
+/* .karte h2 { margin: 0; font-size: 1.1rem; }
+.karte p { margin: 0; color: #55504a; } */
 
 .badge {
     background: #efe3fb;
@@ -98,7 +98,15 @@ body {
     font-size: 0.75rem;
 }
 
-.karte .preis {
+/* .karte .preis {
     margin: auto 0 0; 
     font-weight: 700;
+} */
+
+@media (max-width: 700px) {
+    .leiste { flex-wrap: wrap; }
+    .links { margin-left: 0; }
+    .hero { flex-direction: column; align-items: stretch; }
+    .hero .bild { flex: none; aspect-ratio: 16 / 9; }
+    .hero .text { flex: none; }
 }

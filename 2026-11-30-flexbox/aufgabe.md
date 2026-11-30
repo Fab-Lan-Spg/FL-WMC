@@ -76,14 +76,22 @@ rechts — ohne `justify-content: space-between`. Notiere, welche Eigenschaft
 das erledigt und warum.
 
 sie rutschen durch "display: flex;" nach rechts da "display: flex;" alle kinder per default horizontal auflistet
-(code in test)
+
+.leiste {
+    display: flex;
+    align-items: center;
+}
 
 **b)** **Hero.** Das Bild steht links und ist genau 14rem breit, egal wie
 breit das Fenster ist. Der Text nimmt den Rest ein. Bild und Text sind
 senkrecht zentriert. Das Bild bleibt quadratisch — mit `aspect-ratio: 1`
 sagt man dem Browser: Höhe gleich Breite, ohne `height`.
 
-
+.hero {
+    flex: 0 0 14rem; 
+    aspect-ratio: 1;
+    display: flex;
+}
 
 **c)** **Produktstreifen.** Karten nebeneinander, gleiche Abstände, alle
 gleich hoch. Jede Karte hat eine Wunschbreite von 14rem und wächst danach
@@ -91,24 +99,49 @@ gleichmäßig mit. Der Preis klebt unten in der Karte, auch wenn eine
 Beschreibung länger ist. Das Badge „Neu“ steht rechts neben der
 Überschrift. *(Tipp: Die Karte ist selbst eine Flexbox — eine Spalte.)*
 
+.streifen {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.karte {
+    flex: 1 1 14rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.karte-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 **d)** **Schmal.** Unter 700 px Breite: Hero untereinander (Bild oben, Text
 darunter, Bild im Format 16:9), Kopfleiste darf umbrechen. Die Karten
 brauchen dafür keine eigene Regel — prüfe in den DevTools bei 400 px, dass
 trotzdem eine pro Zeile steht: kein waagerechter Überlauf, kein
 abgeschnittener Text.
 
+@media (max-width: 700px) {
+    .leiste { flex-wrap: wrap; }
+    .links { margin-left: 0; }
+    .hero { flex-direction: column; align-items: stretch; }
+    .hero .bild { flex: none; aspect-ratio: 16 / 9; }
+    .hero .text { flex: none; }
+}
+
 **e)** Fülle die Tabelle aus, bevor du die Lösung liest.
 
 | Anforderung | Deine Eigenschaft |
 |---|---|
-| Kinder bilden eine Leiste | |
-| gleiche Abstände, nichts außen | |
-| gleiche Höhe der Karten | |
-| Karten wachsen gleichmäßig | |
-| Preis klebt unten in der Karte | |
-| Badge steht rechts in der Karte | |
-| Navigation rutscht nach rechts | |
-| unter 700 px untereinander | |
+| Kinder bilden eine Leiste | | display: flex;
+| gleiche Abstände, nichts außen | | flex: 0 0 10rem;
+| gleiche Höhe der Karten | | flex-direction: column;
+| Karten wachsen gleichmäßig | | justify-content: center;
+| Preis klebt unten in der Karte | | der preis ist vom default aus unten links
+| Badge steht rechts in der Karte | | in .karte-kopf wird es als flex container gestellt
+| Navigation rutscht nach rechts | | in links margin-left: auto;
+| unter 700 px untereinander | | @media (max-width: 700px) .leiste { flex-wrap: wrap; }
 
 ### Kurzlösung zu Beispiel 1
 
